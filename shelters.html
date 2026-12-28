@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelters &amp; Safe Routes — ClimateRisk AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video class="bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="assets/storm_background.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-video-overlay" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div>
+        <h1>ClimateRisk AI</h1>
+        <small>Climate Intelligence AI</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg> Overview</a>
+
+      <div class="nav-group">Monitoring</div>
+      <a href="index.html#mapSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></svg> Climate Risk Map</a>
+      <a href="index.html#forecastSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 18 7.5a6 6 0 0 0-11.7 1.8A4 4 0 0 0 7 17h11"/><path d="m8 21 2-2m4 2 2-2"/></svg> Weather &amp; Forecast</a>
+      <a href="index.html#liveStats"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="m8 8 8-4M7 12h.01M11 12h.01M15 12h.01M7 16h10"/></svg> Live Monitoring</a>
+
+      <div class="nav-group">Community &amp; Response</div>
+      <a href="alerts.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg> Alerts &amp; Early Warning <span class="badge badge--count" id="alertBadge">0</span></a>
+      <a href="shelters.html" class="active"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-6 9 6-9 6z"/><path d="M5 12v5c4 3 10 3 14 0v-5M21 10v6"/></svg> Shelters &amp; Safe Routes</a>
+      <a href="reports.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg> Community Reports</a>
+      <a href="resilience.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v12H3zM3 14h18M9 8v6m6 0v6"/></svg> Resilience Assessment</a>
+
+      <div class="nav-group">AI Intelligence</div>
+      <a href="index.html#gaugeSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M12 3v4m-5 5h.01M17 12h.01M8 16h8M2 12v3m20-3v3"/></svg> Flood AI Prediction</a>
+      <a href="resources.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/></svg> Resource Optimization</a>
+      <a href="twin.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 16h8"/></svg> Digital Twin / Scenario Lab</a>
+      <a href="analytics.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg> Historical Analytics</a>
+    </nav>
+
+    </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="hamburger" type="button" aria-label="Open Navigation"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="topbar-title">Shelters &amp; Safe Routes</div>
+      <button class="search-btn" type="button">
+        <span><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Search pages &amp; shelters...</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+      <div class="live-indicator">
+        <span class="badge badge--live status-badge"><span class="dot"></span> Online</span>
+        <span id="lastUpdated">Last updated: —</span>
+        <a href="alerts.html" class="bell" title="Alerts" aria-label="View alerts"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><b id="bellCount">0</b></a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h2><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-6 9 6-9 6z"/><path d="M5 12v5c4 3 10 3 14 0v-5M21 10v6"/></svg> Shelters &amp; Safe Routes</h2>
+        <p>Emergency relief camps, schools, and community centers sorted by distance from <span data-city-name>Chennai</span>.</p>
+      </div>
+      <span class="pill" id="shelterCountPill">-- Shelters</span>
+    </div>
+    <div class="card" style="margin-bottom:18px;border-left:4px solid var(--high);">
+      <strong>Emergency disclaimer</strong>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:5px;">
+        Shelter availability is indicative, not a guarantee. Follow instructions from official authorities.
+        Call <a href="tel:112" style="color:var(--accent);">112</a> for emergencies or visit
+        <span data-chennai-only>Follow <a href="https://chennaicorporation.gov.in/" target="_blank" rel="noopener" style="color:var(--accent);">Greater Chennai Corporation</a> guidance.</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></svg> Relief Camps Map</h3>
+        <div id="mapContainer">
+          <div id="map" style="height:460px;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; max-height:540px;">
+        <h3><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Shelter Directory</h3>
+        <div class="form-group">
+          <input type="text" id="shelterSearch" class="form-control" placeholder="Search shelters by name...">
+        </div>
+        <div id="sheltersList" style="overflow-y:auto; flex:1; padding-right:4px;">
+          <div class="skeleton" style="height:76px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let map = null;
+    let markersLayer = null;
+    const markerById = {};
+    let allShelters = [];
+
+    function initMap() {
+      const container = document.getElementById('mapContainer');
+      if (typeof L === 'undefined') {
+        container.innerHTML = '<div class="map-fallback" style="height:460px;"><strong>Map unavailable offline</strong><span>Leaflet CDN could not be loaded. Use the directory cards to open GPS directions.</span></div>';
+        return;
+      }
+      const location = API.getLocation();
+      map = L.map('map', { zoomControl: false, preferCanvas: true }).setView([location.lat, location.lon], 11);
+      L.control.zoom({ position: 'topleft' }).addTo(map);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+      markersLayer = L.layerGroup().addTo(map);
+      setTimeout(() => map.invalidateSize(), 300);
+    }
+
+    function occupancyColor(pct) {
+      if (pct > 80) return 'var(--critical)';
+      if (pct > 60) return 'var(--high)';
+      return 'var(--shelter)';
+    }
+
+    function renderMarkers(list) {
+      if (!map || !markersLayer) return;
+      markersLayer.clearLayers();
+      list.forEach((s) => {
+        const m = L.circleMarker([s.lat, s.lng], {
+          radius: 8,
+          color: 'var(--text)',
+          weight: 2,
+          fillColor: 'var(--shelter)',
+          fillOpacity: 0.95
+        })
+          .bindPopup(`<b>${s.name}</b><br>Distance: ${window.formatDistance(s.dist_km)}<br>Occupancy: ${s.capacity_pct}%`)
+          .addTo(markersLayer);
+        markerById[s.id] = m;
+      });
+    }
+
+    function renderList(list) {
+      const container = document.getElementById('sheltersList');
+      if (!list.length) {
+        container.innerHTML = '<div style="padding:16px; color:var(--muted);">No matching shelters found.</div>';
+        return;
+      }
+      container.innerHTML = list.map((s) => {
+        const occCol = occupancyColor(s.capacity_pct);
+        return `
+          <div class="shelter-card" data-clickable data-id="${s.id}" data-lat="${s.lat}" data-lng="${s.lng}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <strong style="font-size:14px;">${s.name}</strong>
+              <span class="pill" style="font-size:11px; white-space:nowrap;">${s.dist_km} km</span>
+            </div>
+            <div style="margin:8px 0; font-size:12px; color:var(--muted);">
+              Occupancy: <strong>${s.capacity_pct}%</strong>
+              <div class="bar" style="margin-top:5px;">
+                <i style="width:${s.capacity_pct}%; background:${occCol};"></i>
+              </div>
+            </div>
+            <div>
+              ${(s.amenities || ['Beds', 'Water']).map((a) => `<span class="amenity-tag">${a}</span>`).join('')}
+            </div>
+            <div style="margin-top:10px;">
+              <a href="https://maps.google.com/?q=${s.lat},${s.lng}" target="_blank" rel="noopener" class="btn outline btn-auto" style="padding:6px 12px; font-size:12px;" onclick="event.stopPropagation();"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg> GPS Directions</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.shelter-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.id;
+          const lat = parseFloat(card.dataset.lat);
+          const lng = parseFloat(card.dataset.lng);
+          if (map) {
+            map.flyTo([lat, lng], 14, { duration: 0.7 });
+            if (markerById[id]) markerById[id].openPopup();
+          }
+        });
+      });
+    }
+
+    async function loadShelters() {
+      const loc = API.getLocation();
+      if (map) map.setView([loc.lat, loc.lon], 12);
+      const container = document.getElementById('sheltersList');
+      container.innerHTML = '<div class="skeleton" style="height:76px;margin-bottom:8px;"></div><div class="skeleton" style="height:76px;margin-bottom:8px;"></div><div class="skeleton" style="height:76px;"></div>';
+      let res;
+      try {
+        res = await Promise.race([
+          API.getShelters(),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Shelter request timed out')), 8000))
+        ]);
+      } catch (err) {
+        container.innerHTML = '<div style="padding:16px;color:var(--muted);">Shelter data could not be loaded in time.<br><button type="button" id="retryShelters" class="btn outline btn-auto" style="margin-top:10px;">Retry</button></div>';
+        document.getElementById('retryShelters').addEventListener('click', loadShelters);
+        document.getElementById('lastUpdated').textContent = 'Last updated: unavailable';
+        return;
+      }
+      allShelters = res.shelters || [];
+      document.getElementById('shelterCountPill').textContent = `${allShelters.length} Shelters`;
+      window.setDataStatusFromResponse('shelter', res);
+
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q') || '';
+      const searchInput = document.getElementById('shelterSearch');
+      searchInput.value = q;
+
+      const filtered = q
+        ? allShelters.filter((s) => s.name.toLowerCase().includes(q.toLowerCase()))
+        : allShelters;
+
+      renderMarkers(filtered);
+      renderList(filtered);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.initShell();
+      initMap();
+      loadShelters();
+      window.addEventListener('locationChanged', loadShelters);
+
+      document.getElementById('shelterSearch').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        const filtered = allShelters.filter((s) => s.name.toLowerCase().includes(q));
+        renderMarkers(filtered);
+        renderList(filtered);
+      });
+    });
+  </script>
+</body>
+</html>

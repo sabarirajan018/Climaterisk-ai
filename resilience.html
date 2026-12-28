@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resilience Assessment — ClimateRisk AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video class="bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="assets/storm_background.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-video-overlay" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div>
+        <h1>ClimateRisk AI</h1>
+        <small>Climate Intelligence AI</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg> Overview</a>
+
+      <div class="nav-group">Monitoring</div>
+      <a href="index.html#mapSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></svg> Climate Risk Map</a>
+      <a href="index.html#forecastSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 18 7.5a6 6 0 0 0-11.7 1.8A4 4 0 0 0 7 17h11"/><path d="m8 21 2-2m4 2 2-2"/></svg> Weather &amp; Forecast</a>
+      <a href="index.html#liveStats"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="m8 8 8-4M7 12h.01M11 12h.01M15 12h.01M7 16h10"/></svg> Live Monitoring</a>
+
+      <div class="nav-group">Community &amp; Response</div>
+      <a href="alerts.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg> Alerts &amp; Early Warning <span class="badge badge--count" id="alertBadge">0</span></a>
+      <a href="shelters.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-6 9 6-9 6z"/><path d="M5 12v5c4 3 10 3 14 0v-5M21 10v6"/></svg> Shelters &amp; Safe Routes</a>
+      <a href="reports.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg> Community Reports</a>
+      <a href="resilience.html" class="active"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v12H3zM3 14h18M9 8v6m6 0v6"/></svg> Resilience Assessment</a>
+
+      <div class="nav-group">AI Intelligence</div>
+      <a href="index.html#gaugeSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M12 3v4m-5 5h.01M17 12h.01M8 16h8M2 12v3m20-3v3"/></svg> Flood AI Prediction</a>
+      <a href="resources.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/></svg> Resource Optimization</a>
+      <a href="twin.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 16h8"/></svg> Digital Twin / Scenario Lab</a>
+      <a href="analytics.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg> Historical Analytics</a>
+    </nav>
+
+    </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="hamburger" type="button" aria-label="Open Navigation"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="topbar-title">Resilience Assessment</div>
+      <button class="search-btn" type="button">
+        <span><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Search pages &amp; shelters...</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+      <div class="live-indicator">
+        <span class="badge badge--live status-badge"><span class="dot"></span> Online</span>
+        <span id="lastUpdated">Last updated: —</span>
+        <a href="alerts.html" class="bell" title="Alerts" aria-label="View alerts"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><b id="bellCount">0</b></a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h2><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg> Resilience Assessment</h2>
+        <p>Preparedness, drainage capacity, and ward-level resilience scores across <span data-city-name>Chennai</span>.</p>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="card stat-card" style="border-left:4px solid var(--glass-border);">
+        <div class="label">City Preparedness Index</div>
+        <div class="value" id="kpiPrep" style="color:var(--text);">--</div>
+        <div class="sub">Mean across <span data-zone-count>6</span> <span data-city-name>Chennai</span> zones</div>
+      </div>
+      <div class="card stat-card" style="border-left:4px solid var(--water);">
+        <div class="label">Drainage Capacity Score</div>
+        <div class="value" id="kpiDrain">--%</div>
+        <div class="sub">Stormwater network index</div>
+      </div>
+      <div class="card stat-card" style="border-left:4px solid var(--shelter);">
+        <div class="label">Early Warning Reach</div>
+        <div class="value" id="kpiWarnReach" style="color:var(--text);">--%</div>
+        <div class="sub">Sample survey benchmark</div>
+      </div>
+      <div class="card stat-card" style="border-left:4px solid var(--low);">
+        <div class="label">Shelter Readiness</div>
+        <div class="value" id="kpiShelterReady" style="color:var(--text);">--%</div>
+        <div class="sub">Sample readiness benchmark</div>
+      </div>
+    </div>
+
+    <div class="grid2-equal">
+      <div class="card">
+        <h3><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg> Zone Resilience (100 − Risk)</h3>
+        <div class="chart-box" id="resChartBox" style="height:280px;"><canvas id="resilienceChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h3><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6a1.5 1.5 0 0 0-3-1 1.5 1.5 0 0 0-3 1ZM9 11h6m-6 4h6"/></svg> Zone Breakdown</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--glass-border); color:var(--muted);">
+                <th style="padding:10px 6px;">Zone</th>
+                <th style="padding:10px 6px;">Elevation</th>
+                <th style="padding:10px 6px;">Drainage %</th>
+                <th style="padding:10px 6px;">Risk</th>
+                <th style="padding:10px 6px;">Resilience</th>
+              </tr>
+            </thead>
+            <tbody id="resTableBody">
+              <tr><td colspan="5" style="padding:14px; color:var(--muted);">Loading assessment...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let resilienceChart = null;
+
+    async function loadResilience() {
+      const res = await API.getResilience();
+      window.setDataStatusFromResponse('resilience', res);
+      const kpis = res.kpis || {};
+      const zones = res.zones || [];
+
+      document.getElementById('kpiPrep').textContent = `${kpis.city_preparedness ?? 0} / 100`;
+      document.getElementById('kpiDrain').textContent = `${kpis.drainage_capacity ?? 0}%`;
+      document.getElementById('kpiWarnReach').textContent =
+        kpis.early_warning_reach == null ? 'Benchmark not measured' : `${kpis.early_warning_reach}%`;
+      document.getElementById('kpiShelterReady').textContent =
+        kpis.shelter_readiness == null ? 'Benchmark not measured' : `${kpis.shelter_readiness}%`;
+
+      document.getElementById('resTableBody').innerHTML = zones.map((z) => {
+        return `
+          <tr style="border-bottom:1px solid var(--glass-border);">
+            <td style="padding:10px 6px; font-weight:700;">${z.name}</td>
+            <td style="padding:10px 6px; color:var(--muted);">${z.elevation} m</td>
+            <td style="padding:10px 6px; color:var(--muted);">${z.drainage_pct}%</td>
+            <td style="padding:10px 6px;">${z.risk}%</td>
+            <td style="padding:10px 6px; font-weight:700;">${z.resilience}</td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="5" style="padding:14px; color:var(--muted);">Zone data not available for this city</td></tr>';
+
+      const box = document.getElementById('resChartBox');
+      if (resilienceChart) {
+        resilienceChart.destroy();
+        resilienceChart = null;
+      }
+      if (!zones.length) {
+        box.innerHTML = '<div style="height:280px; display:grid; place-items:center; color:var(--muted);">Zone data not available for this city</div>';
+        return;
+      }
+      if (typeof Chart === 'undefined') {
+        box.innerHTML = '<div class="map-fallback" style="height:280px;"><strong>Chart unavailable offline</strong><span>Chart.js CDN could not be loaded.</span></div>';
+        return;
+      }
+
+      resilienceChart = new Chart(document.getElementById('resilienceChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: zones.map((z) => z.name),
+          datasets: [{
+            label: 'Resilience Score',
+            data: zones.map((z) => z.resilience),
+            backgroundColor: zones.map((z) => z.resilience >= 60 ? window.riskColor('low') : z.resilience >= 40 ? window.riskColor('moderate') : window.riskColor('critical')),
+            borderRadius: 8
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() } },
+            y: { grid: { color: getComputedStyle(document.documentElement).getPropertyValue('--glass-border').trim() }, ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() }, max: 100, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.initShell();
+      loadResilience();
+      window.addEventListener('locationChanged', loadResilience);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "shelters": [
+    {"id":"sh_1","name":"Government Higher Secondary School Anna Nagar","lat":13.088,"lng":80.215,"type":"school","capacity_pct":52,"amenities":["Beds","Medical","Accessible"],"sample":false},
+    {"id":"sh_2","name":"Community Welfare Centre T. Nagar","lat":13.043,"lng":80.232,"type":"community_centre","capacity_pct":68,"amenities":["Beds","Food","Water"],"sample":false},
+    {"id":"sh_3","name":"Corporation Primary School Adyar","lat":13.009,"lng":80.254,"type":"school","capacity_pct":44,"amenities":["Medical","Water","Accessible"],"sample":false},
+    {"id":"sh_4","name":"Velachery Relief Hall (sample)","lat":12.983,"lng":80.219,"type":"shelter","capacity_pct":86,"amenities":["Beds","Food","Medical"],"sample":true},
+    {"id":"sh_5","name":"Mylapore Santhome Shelter (sample)","lat":13.035,"lng":80.267,"type":"shelter","capacity_pct":39,"amenities":["Beds","Water","Accessible"],"sample":true},
+    {"id":"sh_6","name":"Perambur Railway School Camp (sample)","lat":13.115,"lng":80.235,"type":"school","capacity_pct":71,"amenities":["Medical","Water"],"sample":true},
+    {"id":"sh_7","name":"Kotturpuram Health Post (sample)","lat":13.018,"lng":80.242,"type":"hospital","capacity_pct":79,"amenities":["Medical","Power Backup","Accessible"],"sample":true},
+    {"id":"sh_8","name":"Nungambakkam Corporation Hub (sample)","lat":13.061,"lng":80.241,"type":"community_centre","capacity_pct":48,"amenities":["Food","Water","Beds"],"sample":true}
+  ],
+  "emergency_numbers": ["112"],
+  "historical_rainfall": {
+    "2015":[12,8,4,15,38,55,98,124,185,340,1024,82],
+    "2018":[18,12,6,20,42,60,110,130,160,210,320,45],
+    "2020":[10,5,2,8,30,48,85,105,140,190,410,120],
+    "2021":[15,8,5,12,35,52,92,118,175,260,680,190],
+    "2023":[20,10,6,18,40,58,102,125,190,280,560,480],
+    "2024":[16,9,4,14,32,50,88,112,165,240,420,110]
+  }
+}

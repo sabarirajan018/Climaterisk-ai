@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historical Analytics — ClimateRisk AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video class="bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="assets/storm_background.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-video-overlay" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div>
+        <h1>ClimateRisk AI</h1>
+        <small>Climate Intelligence AI</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg> Overview</a>
+
+      <div class="nav-group">Monitoring</div>
+      <a href="index.html#mapSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></svg> Climate Risk Map</a>
+      <a href="index.html#forecastSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 18 7.5a6 6 0 0 0-11.7 1.8A4 4 0 0 0 7 17h11"/><path d="m8 21 2-2m4 2 2-2"/></svg> Weather &amp; Forecast</a>
+      <a href="index.html#liveStats"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="m8 8 8-4M7 12h.01M11 12h.01M15 12h.01M7 16h10"/></svg> Live Monitoring</a>
+
+      <div class="nav-group">Community &amp; Response</div>
+      <a href="alerts.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg> Alerts &amp; Early Warning <span class="badge badge--count" id="alertBadge">0</span></a>
+      <a href="shelters.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-6 9 6-9 6z"/><path d="M5 12v5c4 3 10 3 14 0v-5M21 10v6"/></svg> Shelters &amp; Safe Routes</a>
+      <a href="reports.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg> Community Reports</a>
+      <a href="resilience.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v12H3zM3 14h18M9 8v6m6 0v6"/></svg> Resilience Assessment</a>
+
+      <div class="nav-group">AI Intelligence</div>
+      <a href="index.html#gaugeSection"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M12 3v4m-5 5h.01M17 12h.01M8 16h8M2 12v3m20-3v3"/></svg> Flood AI Prediction</a>
+      <a href="resources.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/></svg> Resource Optimization</a>
+      <a href="twin.html"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 16h8"/></svg> Digital Twin / Scenario Lab</a>
+      <a href="analytics.html" class="active"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg> Historical Analytics</a>
+    </nav>
+
+    </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="hamburger" type="button" aria-label="Open Navigation"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="topbar-title">Historical Analytics</div>
+      <button class="search-btn" type="button">
+        <span><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Search pages &amp; shelters...</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+      <div class="live-indicator">
+        <span class="badge badge--live status-badge"><span class="dot"></span> Online</span>
+        <span id="lastUpdated">Last updated: —</span>
+        <a href="alerts.html" class="bell" title="Alerts" aria-label="View alerts"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><b id="bellCount">0</b></a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h2><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg> Historical Analytics</h2>
+        <p>Monthly rainfall records (2015–2026) and major flood benchmarks for <span data-city-name>Chennai</span>.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <label for="yearSelect" style="font-size:13px; color:var(--muted);">Year:</label>
+        <select id="yearSelect" class="form-control" style="width:auto;">
+          <option value="all" selected>All Years (2015–2026)</option>
+          <option value="2015">2015</option>
+          <option value="2016">2016</option>
+          <option value="2017">2017</option>
+          <option value="2018">2018</option>
+          <option value="2019">2019</option>
+          <option value="2020">2020</option>
+          <option value="2021">2021</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi" style="border-left:4px solid var(--critical);">
+        <small>24h Rainfall Record</small>
+        <b id="kpiRecord">494 mm</b>
+      </div>
+      <div class="kpi" style="border-left:4px solid var(--water);">
+        <small>Average Annual Rainfall</small>
+        <b id="kpiAnnual">1,400 mm</b>
+      </div>
+      <div class="kpi" style="border-left:4px solid var(--glass-border);">
+        <small>Disaster Peak Surge</small>
+        <b id="kpiPeak">3.2 m</b>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg> Monthly Rainfall <span id="chartYear">All Years</span> <span class="pill" id="peakPill">Peak: Nov</span></h3>
+      <div class="chart-box" id="histChartBox" style="height:300px;"><canvas id="historyChart"></canvas></div>
+      <div id="annualTotalsStrip" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;"></div>
+    </div>
+
+    <div class="card">
+      <h3><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6a1.5 1.5 0 0 0-3-1 1.5 1.5 0 0 0-3 1ZM9 11h6m-6 4h6"/></svg> Extreme-Event Timeline</h3>
+      <div id="timelineContainer" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="color:var(--muted);">Loading timeline...</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let histChart = null;
+
+    async function loadAnalytics(year) {
+      const data = await API.getAnalytics(year);
+      window.setDataStatusFromResponse('historical', data);
+      document.getElementById('chartYear').textContent = data.year;
+      document.getElementById('peakPill').textContent = `Peak: ${data.peak_month} (${data.peak_mm} mm)`;
+
+      const annualStrip = document.getElementById('annualTotalsStrip');
+      if (annualStrip && data.annual_totals) {
+        annualStrip.innerHTML = Object.entries(data.annual_totals).map(([yr, total]) => (
+          `<span class="pill" style="font-size:11px; padding:4px 10px;">${yr}: <strong>${Number(total).toLocaleString('en-IN')} mm</strong></span>`
+        )).join('');
+      }
+
+      if (data.benchmarks) {
+        document.getElementById('kpiRecord').textContent = `${data.benchmarks.record_24h_mm} mm`;
+        document.getElementById('kpiAnnual').textContent = `${Number(data.benchmarks.avg_annual_mm).toLocaleString('en-IN')} mm`;
+        document.getElementById('kpiPeak').textContent = `${data.benchmarks.disaster_peak_m} m`;
+      }
+
+      const timeline = data.timeline || [];
+      document.getElementById('timelineContainer').innerHTML = timeline.map((ev) => {
+        const col = window.riskColor(ev.severity);
+        return `
+          <div class="glass-inset" style="padding:12px 14px; border-left:4px solid ${col};">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="color:var(--text);">${ev.year} — ${ev.title}</strong>
+              <span class="badge ${ev.severity === 'Critical' ? 'badge--critical' : 'badge--high'}">${ev.severity}</span>
+            </div>
+            <p style="font-size:13px; color:var(--muted); margin-top:6px; line-height:1.5;">${ev.detail}</p>
+          </div>
+        `;
+      }).join('');
+
+      const box = document.getElementById('histChartBox');
+      if (typeof Chart === 'undefined') {
+        box.innerHTML = '<div class="map-fallback" style="height:300px;"><strong>Chart unavailable offline</strong><span>Chart.js CDN could not be loaded.</span></div>';
+        return;
+      }
+
+      const maxVal = Math.max(...data.rainfall_mm);
+      const waterColor = getComputedStyle(document.documentElement).getPropertyValue('--water').trim();
+      const colors = data.rainfall_mm.map((v) => (v === maxVal ? window.riskColor('critical') : waterColor));
+
+      if (histChart) {
+        histChart.data.labels = data.months;
+        histChart.data.datasets[0].data = data.rainfall_mm;
+        histChart.data.datasets[0].backgroundColor = colors;
+        histChart.update();
+        return;
+      }
+
+      histChart = new Chart(document.getElementById('historyChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: data.months,
+          datasets: [{
+            label: 'Rainfall (mm)',
+            data: data.rainfall_mm,
+            backgroundColor: colors,
+            borderRadius: 7
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() } },
+            y: {
+              title: { display: true, text: 'Rainfall (mm)', color: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() },
+              grid: { color: getComputedStyle(document.documentElement).getPropertyValue('--glass-border').trim() },
+              ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() },
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.initShell();
+      const select = document.getElementById('yearSelect');
+      loadAnalytics(select.value);
+      select.addEventListener('change', (e) => loadAnalytics(e.target.value));
+      window.addEventListener('locationChanged', () => loadAnalytics(select.value));
+    });
+  </script>
+</body>
+</html>
